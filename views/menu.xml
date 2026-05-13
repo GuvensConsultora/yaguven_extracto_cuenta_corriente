@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_listado_movimientos_cliente"
+              name="Listado de Movimientos"
+              parent="account.menu_finance_receivables"
+              action="action_listado_movimientos_cliente"
+              sequence="90"/>
+
+    <menuitem id="menu_listado_movimientos_proveedor"
+              name="Listado de Movimientos"
+              parent="account.menu_finance_payables"
+              action="action_listado_movimientos_proveedor"
+              sequence="90"/>
+
+</odoo>

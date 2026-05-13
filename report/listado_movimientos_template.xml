@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_listado_movimientos_document">
+        <t t-call="web.external_layout">
+            <t t-set="info" t-value="report_data[doc.id]"/>
+            <t t-set="currency" t-value="info['currency']"/>
+
+            <div class="page">
+                <h2 class="text-center" style="margin-bottom: 20px;">
+                    <t t-if="doc.tipo == 'cliente'">Listado de Movimientos de Clientes</t>
+                    <t t-else="">Listado de Movimientos de Proveedores</t>
+                </h2>
+
+                <div class="row" style="margin-bottom: 8px;">
+                    <div class="col-9">
+                        <strong>
+                            <t t-if="doc.tipo == 'cliente'">CLIENTE:</t>
+                            <t t-else="">PROVEEDOR:</t>
+                        </strong>
+                        <span t-field="doc.partner_id.display_name"/>
+                        <t t-if="doc.partner_id.vat">
+                            — <strong>CUIT:</strong> <span t-field="doc.partner_id.vat"/>
+                        </t>
+                    </div>
+                    <div class="col-3 text-end">
+                        <strong>Moneda:</strong> <span t-esc="currency.name"/>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <strong>PERÍODO:</strong>
+                    Desde <span t-field="doc.date_from" t-options='{"format": "dd/MM/yyyy"}'/>
+                    hasta <span t-field="doc.date_to" t-options='{"format": "dd/MM/yyyy"}'/>
+                </div>
+
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr style="background-color: #495057; color: white;">
+                            <th>Fecha</th>
+                            <th>Movimiento</th>
+                            <th>Comprobante</th>
+                            <th class="text-end">Debe</th>
+                            <th class="text-end">Haber</th>
+                            <th class="text-end">Saldo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span t-field="doc.date_from" t-options='{"format": "dd/MM/yyyy"}'/></td>
+                            <td colspan="2"><em>Saldo al Inicio</em></td>
+                            <td class="text-end"/>
+                            <td class="text-end"/>
+                            <td class="text-end">
+                                <span t-esc="'{:,.2f}'.format(info['saldo_inicial']).replace(',', 'X').replace('.', ',').replace('X', '.')"/>
+                            </td>
+                        </tr>
+                        <tr t-foreach="info['rows']" t-as="row">
+                            <td><span t-esc="row['date'].strftime('%d/%m/%Y')"/></td>
+                            <td><span t-esc="row['movimiento']"/></td>
+                            <td><span t-esc="row['comprobante']"/></td>
+                            <td class="text-end">
+                                <t t-if="row['debe']">
+                                    <span t-esc="'{:,.2f}'.format(row['debe']).replace(',', 'X').replace('.', ',').replace('X', '.')"/>
+                                </t>
+                            </td>
+                            <td class="text-end">
+                                <t t-if="row['haber']">
+                                    <span t-esc="'{:,.2f}'.format(row['haber']).replace(',', 'X').replace('.', ',').replace('X', '.')"/>
+                                </t>
+                            </td>
+                            <td class="text-end">
+                                <span t-esc="'{:,.2f}'.format(row['saldo']).replace(',', 'X').replace('.', ',').replace('X', '.')"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr style="font-weight: bold; background-color: #f8f9fa;">
+                            <td colspan="3"><strong>Totales</strong></td>
+                            <td class="text-end">
+                                $ <span t-esc="'{:,.2f}'.format(info['total_debe']).replace(',', 'X').replace('.', ',').replace('X', '.')"/>
+                            </td>
+                            <td class="text-end">
+                                $ <span t-esc="'{:,.2f}'.format(info['total_haber']).replace(',', 'X').replace('.', ',').replace('X', '.')"/>
+                            </td>
+                            <td class="text-end">
+                                $ <span t-esc="'{:,.2f}'.format(info['saldo_final']).replace(',', 'X').replace('.', ',').replace('X', '.')"/>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_listado_movimientos">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="surtecnica_listado_movimientos.report_listado_movimientos_document"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>
