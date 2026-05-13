@@ -5,8 +5,8 @@
         <field name="name">Listado de Movimientos</field>
         <field name="model">surtecnica.listado.movimientos.wizard</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">surtecnica_listado_movimientos.report_listado_movimientos</field>
-        <field name="report_file">surtecnica_listado_movimientos.report_listado_movimientos</field>
+        <field name="report_name">surtecnica_listado_movimientos.extracto</field>
+        <field name="report_file">surtecnica_listado_movimientos.extracto</field>
         <field name="print_report_name">'Listado Movimientos - %s' % (object.partner_id.name)</field>
     </record>
 

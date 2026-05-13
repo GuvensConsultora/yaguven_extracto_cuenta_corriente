@@ -2,7 +2,7 @@ from odoo import models
 
 
 class ListadoMovimientosReport(models.AbstractModel):
-    _name = 'report.surtecnica_listado_movimientos.report_listado_movimientos'
+    _name = 'report.surtecnica_listado_movimientos.extracto'
     _description = 'Listado de Movimientos - Datos del reporte'
 
     def _get_report_values(self, docids, data=None):

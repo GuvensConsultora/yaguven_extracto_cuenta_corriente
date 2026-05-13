@@ -1,6 +1,6 @@
 {
     'name': 'Listado de Movimientos de Clientes y Proveedores - Surtecnica',
-    'version': '17.0.1.0.0',
+    'version': '17.0.1.0.1',
     'category': 'Accounting',
     'summary': 'Extracto de movimientos por partner y período con saldo corriente (estilo SISTRANS)',
     'description': """
